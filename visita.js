@@ -14,6 +14,12 @@
     if (q.get('equipe') === '0') localStorage.removeItem('candieiro_equipe');
     if (localStorage.getItem('candieiro_equipe')) { window.visita = () => {}; return; }
   } catch {}
+  // Microsoft Clarity (mapa de calor e gravação), conta terreiro.candieiro@gmail.com.
+  // Fica depois da trava da equipe: aparelho da casa não entra. O modo padrão
+  // (Balanced) já mascara campo de formulário, número e email nas gravações.
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zx3jvla8wb");
   const nome = location.pathname.split('/').pop().replace('.html', '') || 'index';
   const PAGINAS = { index: 'home', agendar: 'agendar', buzios: 'buzios', 'baralho-cigano': 'baralho', visitar: 'visitar', evento: 'evento', vendas: 'vendas' };
   const ref = document.referrer && !document.referrer.includes(location.host) ? new URL(document.referrer).host : '';
