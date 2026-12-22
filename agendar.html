@@ -411,14 +411,14 @@ async function carregarOcupados() {
 function marcarOcupado(data, hora, dur) {
   if(!data || !hora) return;
   const start = toMin(hora);
-  // Bloqueia em janelas de 15min pra resolução fina
-  for(let m = start; m < start + dur; m += 15) APP.ocupados.add(`${data} ${fromMin(m)}`);
+  // Grade de 5 min: com intervalo entre horários os inícios não caem mais no múltiplo de 15
+  for(let m = start; m < start + dur; m += 5) APP.ocupados.add(`${data} ${fromMin(m)}`);
 }
 
 // Verifica se um slot [hora, hora+dur) está livre
 function slotLivre(data, hora, dur) {
   const start = toMin(hora);
-  for(let m = start; m < start + dur; m += 15) {
+  for(let m = start; m < start + dur; m += 5) {
     if(APP.ocupados.has(`${data} ${fromMin(m)}`)) return false;
   }
   return true;
@@ -439,7 +439,8 @@ function gerarSlots(dataStr, dur) {
   for(const j of janelas) {
     const ini = toMin(j.inicio);
     const fim = toMin(j.fim);
-    for(let m = ini; m + dur <= fim; m += dur) {
+    // intervalo_min: respiro do Pai entre um atendimento e o próximo
+    for(let m = ini; m + dur <= fim; m += dur + (APP.cfg.intervalo_min||0)) {
       const hora = fromMin(m);
       const ts = new Date(`${dataStr}T${hora}:00-03:00`).getTime();
       const busy = !slotLivre(dataStr, hora, dur) || ts < Date.now() || (!j.livre && ts < minBookable); // j.livre: admin abriu em cima da hora, mas horário que já passou nunca abre
