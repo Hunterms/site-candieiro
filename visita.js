@@ -8,6 +8,16 @@
 // no agendar, pro funil. O resto é automático no carregar.
 (() => {
   const URL_VISITA = window.VISITA_URL || 'https://terreiro-email.hunter-soares-c.workers.dev/visita';
+  // Aviso de privacidade no rodapé de toda página que conta visita (vale pra equipe também).
+  const aviso = () => {
+    const f = document.querySelector('footer'); if (!f || f.querySelector('.aviso-visitas')) return;
+    const p = document.createElement('p');
+    p.className = 'aviso-visitas';
+    p.style.cssText = 'font-size:11px;opacity:.6;margin:12px auto 0;max-width:520px;text-align:center;line-height:1.5';
+    p.textContent = 'Contamos as visitas e gravamos a navegação de forma anônima, com o Microsoft Clarity, para melhorar o site. O que você digita nos formulários não é gravado.';
+    f.appendChild(p);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aviso); else aviso();
   const q = new URLSearchParams(location.search);
   try {
     if (q.get('equipe') === '1') localStorage.setItem('candieiro_equipe', '1');
